@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Socio Cine Estrella</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="./socio.css">
+</head>
+
+<body>
+  <div class="contenedor">
+    <header class="topbar">
+      <a class="brand" href="#home">
+        <img src="./ASSETS/IMG/LOGO/Logo.jpeg" alt="Logo">
+      </a>
+
+      <nav>
+        <ul class="menu">
+          <li><a href="./index.html">Inicio</a></li>
+          <li><a href="./index.html#peliculas">Películas</a></li>
+          <li><a href="./cines.html">Cines</a></li>
+          <li><a href="./promociones.html">Promociones</a></li>
+          <li><a href="./socio.html" class="active">Socio</a></li>
+        </ul>
+      </nav>
+
+      <div class="actions">
+        <button class="btn icon-btn position-relative" aria-label="Iniciar sesión" data-bs-toggle="modal"
+          data-bs-target="#loginModal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+            <path fill-rule="evenodd"
+              d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1" />
+          </svg>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+            Únete
+            <span class="visually-hidden">unread messages</span>
+          </span>
+        </button>
+        <button class="btn icon-btn" aria-label="Buscar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+            <path
+              d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+          </svg>
+        </button>
+        <button class="btn icon-btn position-relative" aria-label="Ayuda"><a href="socio.html#contacto"
+            class="linkayuda">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+              <path
+                d="M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286m1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94" />
+            </svg>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              Ayuda
+              <span class="visually-hidden">unread messages</span>
+            </span>
+          </a>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <!-- MODAL LOGIN -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-0">
+          <h1 class="modal-title fs-5" id="loginModalLabel">Inicio de sesión</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="loginForm">
+            <div class="mb-3">
+              <label for="socioNumber" class="form-label">N° de socio de Cine Estrella (DNI)</label>
+              <input type="text" class="form-control" id="socioNumber" placeholder="Ingresa tu DNI (8 dígitos)"
+                maxlength="8">
+              <small class="text-muted">Solo números, 8 dígitos. También puedes usar RUT o
+                Pasaporte</small>
+              <div id="socioNumberError" class="text-danger small mt-1" style="display:none;"></div>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Contraseña</label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="password" placeholder="Ingresa tu contraseña">
+                <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                    viewBox="0 0 16 16">
+                    <path
+                      d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z" />
+                  </svg>
+                </button>
+              </div>
+              <div id="passwordError" class="text-danger small mt-1" style="display:none;"></div>
+            </div>
+
+            <div class="mb-2">
+              <a href="#" class="text-decoration-none small">¿Olvidaste tu contraseña?</a>
+            </div>
+
+            <div class="d-grid gap-2 mb-3">
+              <button type="button" class="btn btn-primary" id="loginBtn">Iniciar sesión</button>
+            </div>
+
+            <div class="text-center">
+              <small>¿No tienes cuenta? <a href="#" class="text-decoration-none" data-bs-dismiss="modal"
+                  data-bs-toggle="modal" data-bs-target="#registerModal">Regístrate</a></small>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL REGISTRO -->
+  <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-0">
+          <h1 class="modal-title fs-5" id="registerModalLabel">Regístrate</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted small mb-3">Te enviaremos un código de acceso para confirmar tu registro.</p>
+          <form id="registerForm">
+            <div class="mb-3">
+              <label for="registerDni" class="form-label">DNI</label>
+              <input type="text" class="form-control" id="registerDni" placeholder="Ingresa tu DNI (8 dígitos)"
+                maxlength="8">
+              <div id="registerDniError" class="text-danger small mt-1" style="display:none;"></div>
+            </div>
+
+            <div class="mb-3">
+              <label for="registerEmail" class="form-label">Correo electrónico</label>
+              <input type="email" class="form-control" id="registerEmail" placeholder="tu@correo.com">
+              <div id="registerEmailError" class="text-danger small mt-1" style="display:none;"></div>
+            </div>
+
+            <div class="mb-3">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="termsCheck">
+                <label class="form-check-label small" for="termsCheck">
+                  He leído y acepto los <a href="#" class="text-decoration-none">Términos y
+                    Condiciones</a> y la <a href="#" class="text-decoration-none">Política de
+                    Protección de Datos Personales</a>
+                </label>
+              </div>
+              <div id="termsError" class="text-danger small mt-1" style="display:none;"></div>
+            </div>
+
+            <div class="d-grid gap-2 mb-2">
+              <button type="button" class="btn btn-primary" id="registerBtn">Enviar</button>
+            </div>
+
+            <div class="text-center">
+              <button type="button" class="btn btn-link text-decoration-none small" data-bs-dismiss="modal"
+                data-bs-toggle="modal" data-bs-target="#loginModal">Regresar a
+                Iniciar sesión</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </nav>
+
+  <section class="socio-hero">
+    <p class="socio-hero__eyebrow">Programa de membresía</p>
+    <h1>Socio <span>Cine Estrella</span></h1>
+    <p>Acumula puntos, desbloquea beneficios exclusivos y vive la magia del cine como nunca antes.</p>
+    <div class="socio-hero__ctas">
+      <a href="loginModal" class="btn-hero-primary" data-bs-toggle="modal" data-bs-target="#loginModal">Únete ahora</a>
+    </div>
+  </section>
+
+  <!-- ===== BANNER + TARJETAS ===== -->
+  <section class="socio-banner-section">
+    <div class="socio-banner">
+      <div class="socio-banner__content">
+        <h2>¿Preparado para vivir una experiencia de cine con Socio Cine Estrella?</h2>
+        <div class="socio-banner__actions">
+          <button class="btn-hero-primary"><a href="loginModal" class="btn-hero-primary" data-bs-toggle="modal"
+              data-bs-target="#loginModal">Obtén tu membresía</a></button>
+        </div>
+      </div>
+      <div class="membership-cards-grid">
+        <!-- Tarjeta Básica -->
+        <div class="membership-card" style="background: linear-gradient(135deg, #7a7a7a, #5a5a5a);"><a href="loginModal"
+            data-bs-toggle="modal" data-bs-target="#loginModal">
+            <div class="membership-card__shine"></div>
+            <div class="membership-card__label">Nivel</div>
+            <div class="membership-card__name">Plata</div>
+          </a>
+        </div>
+        <!-- Tarjeta Azul -->
+        <div class="membership-card" style="background: linear-gradient(135deg, #0052a8, #0170d6);"><a href="loginModal"
+            data-bs-toggle="modal" data-bs-target="#loginModal">
+            <div class="membership-card__shine"></div>
+            <div class="membership-card__label">Nivel</div>
+            <div class="membership-card__name">Oro</div>
+          </a>
+        </div>
+        <!-- Tarjeta Dorada -->
+        <div class="membership-card" style="background: linear-gradient(135deg, #c4a460, #8b7355);"><a href="loginModal"
+            data-bs-toggle="modal" data-bs-target="#loginModal">
+            <div class="membership-card__shine"></div>
+            <div class="membership-card__label">Nivel</div>
+            <div class="membership-card__name">Platino</div>
+          </a>
+        </div>
+        <!-- Tarjeta Negra -->
+        <div class="membership-card" style="background: linear-gradient(135deg, #1a1a1a, #333);"><a href="loginModal"
+            data-bs-toggle="modal" data-bs-target="#loginModal">
+            <div class="membership-card__shine"></div>
+            <div class="membership-card__label">Nivel</div>
+            <div class="membership-card__name">Black</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NIVELES ===== -->
+  <section class="tiers-section">
+    <p class="section-label">Membresías</p>
+    <h2>Elige tu nivel</h2>
+    <p class="section-sub">Mientras más visites, más beneficios desbloqueas</p>
+    <div class="tiers-grid">
+
+      <div class="tier-card tier-card--silver">
+        <div class="tier-card__icon">⬡</div>
+        <div class="tier-card__name">Plata</div>
+        <p class="tier-card__range">0 – 499 puntos</p>
+        <ul class="tier-card__perks">
+          <li>Acumulación de puntos</li>
+          <li>Regalo de cumpleaños</li>
+          <li>1 entrada gratis anual</li>
+        </ul>
+        <button class="tier-card__btn">Empezar gratis</button>
+      </div>
+
+      <div class="tier-card tier-card--gold">
+        <div class="tier-card--popular-badge">Más popular</div>
+        <div class="tier-card__icon">★</div>
+        <div class="tier-card__name">Oro</div>
+        <p class="tier-card__range">500 – 1,499 puntos</p>
+        <ul class="tier-card__perks">
+          <li>Todo lo de Plata</li>
+          <li>Preventa exclusiva</li>
+          <li>1 entrada gratis al mes</li>
+        </ul>
+        <button class="tier-card__btn">Subir a Oro</button>
+      </div>
+
+      <div class="tier-card tier-card--diamond">
+        <div class="tier-card__icon">💎</div>
+        <div class="tier-card__name">Black</div>
+        <p class="tier-card__range">1,500+ puntos</p>
+        <ul class="tier-card__perks">
+          <li>Todo lo de Oro</li>
+          <li>Acceso a sala VIP</li>
+          <li>Concierge de funciones</li>
+        </ul>
+        <button class="tier-card__btn">Subir a Black</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== BENEFICIOS ===== -->
+  <section class="benefits-detail">
+    <p class="section-label">Beneficios</p>
+    <h2>¡Ser Socio tiene beneficios!</h2>
+    <p class="section-sub">Cada visita te acerca a mejores experiencias</p>
+    <div class="benefits-big-grid">
+
+      <div class="benefit-big-card">
+        <span class="benefit-big-card__icon">⭐</span>
+        <h3>Acumula Puntos</h3>
+        <p>Gana puntos en cada compra de entradas, combos y snacks. ¡Canjéalos cuando quieras!</p>
+        <div class="benefit-tags">
+          <span class="benefit-tag">Entradas</span>
+          <span class="benefit-tag">Combos</span>
+          <span class="benefit-tag">Snacks</span>
+        </div>
+      </div>
+
+      <div class="benefit-big-card">
+        <span class="benefit-big-card__icon">🎟️</span>
+        <h3>Preventa Exclusiva</h3>
+        <p>Accede a estrenos, funciones especiales y eventos VIP antes que el público general.</p>
+        <div class="benefit-tags">
+          <span class="benefit-tag">Estrenos</span>
+          <span class="benefit-tag">Eventos</span>
+          <span class="benefit-tag">Acceso VIP</span>
+        </div>
+      </div>
+
+      <div class="benefit-big-card">
+        <span class="benefit-big-card__icon">🍿</span>
+        <h3>Descuentos en Combos</h3>
+        <p>Hasta 30% de descuento en combos de dulcería exclusivo para socios.</p>
+        <div class="benefit-tags">
+          <span class="benefit-tag">Descuentos</span>
+          <span class="benefit-tag">Puntos extra</span>
+        </div>
+      </div>
+
+      <div class="benefit-big-card">
+        <span class="benefit-big-card__icon">🎂</span>
+        <h3>Regalo de Cumpleaños</h3>
+        <p>En tu mes de cumpleaños recibe una entrada gratis y sorpresas especiales.</p>
+        <div class="benefit-tags">
+          <span class="benefit-tag">Entrada gratis</span>
+          <span class="benefit-tag">Sorpresas</span>
+        </div>
+      </div>
+
+      <div class="benefit-big-card">
+        <span class="benefit-big-card__icon">📱</span>
+        <h3>App Exclusiva</h3>
+        <p>Gestiona tus puntos, compra entradas y recibe notificaciones de estrenos desde la app.</p>
+        <div class="benefit-tags">
+          <span class="benefit-tag">App</span>
+          <span class="benefit-tag">Notificaciones</span>
+        </div>
+      </div>
+
+      <div class="benefit-big-card">
+        <span class="benefit-big-card__icon">🏆</span>
+        <h3>Niveles Premium</h3>
+        <p>Sube de nivel automáticamente: Plata, Oro y Black con beneficios crecientes.</p>
+        <div class="benefit-tags">
+          <span class="benefit-tag">Plata</span>
+          <span class="benefit-tag">Oro</span>
+          <span class="benefit-tag">Black</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== CÓMO FUNCIONA ===== -->
+  <section class="howto-section">
+    <p class="section-label">Proceso</p>
+    <h2>¿Cómo funciona?</h2>
+    <p class="section-sub">En 3 simples pasos</p>
+    <div class="howto-steps">
+      <div class="howto-step">
+        <div class="howto-step__num">01</div>
+        <h3>Regístrate</h3>
+        <p>Crea tu cuenta gratis en la web o en la app de Cine Estrella con tu DNI.</p>
+      </div>
+      <div class="howto-arrow">→</div>
+      <div class="howto-step">
+        <div class="howto-step__num">02</div>
+        <h3>Acumula</h3>
+        <p>Gana puntos en cada compra de entradas y combos automáticamente.</p>
+      </div>
+      <div class="howto-arrow">→</div>
+      <div class="howto-step">
+        <div class="howto-step__num">03</div>
+        <h3>Canjea</h3>
+        <p>Usa tus puntos para obtener entradas gratis, combos y más beneficios.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PANEL DE CONTACTOS ===== -->
+  <section class="contact-section" id="contacto">
+    <p class="section-label">Contacto</p>
+    <h2>¿Necesitas ayuda?</h2>
+    <p class="section-sub">Estamos aquí para ti. Escríbenos o encuéntranos en nuestros canales.</p>
+
+    <div class="contact-grid">
+
+      <!-- Formulario -->
+      <div class="contact-form-box">
+        <h3>Envíanos un mensaje</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contact-name">Nombre</label>
+            <input type="text" id="contact-name" placeholder="Tu nombre completo" />
+          </div>
+          <div class="form-group">
+            <label for="contact-dni">DNI</label>
+            <input type="text" id="contact-dni" placeholder="12345678" maxlength="8" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="contact-email">Correo electrónico</label>
+          <input type="email" id="contact-email" placeholder="tu@correo.com" />
+        </div>
+        <div class="form-group">
+          <label for="contact-subject">Asunto</label>
+          <select id="contact-subject">
+            <option value="">Selecciona un tema</option>
+            <option>Membresía Socio</option>
+            <option>Canje de puntos</option>
+            <option>Problema con compra</option>
+            <option>Información general</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="contact-msg">Mensaje</label>
+          <textarea id="contact-msg" placeholder="Escribe tu consulta aquí..."></textarea>
+        </div>
+        <button class="btn-contact-submit" type="button" onclick="handleContactSubmit(this)">
+          Enviar mensaje
+        </button>
+        <div id="contact-success"
+          style="display:none; margin-top:1rem; color:#28a745; font-weight:600; font-size:0.92rem;">
+          ✓ Mensaje enviado. Te responderemos pronto.
+        </div>
+      </div>
+
+      <!-- Datos de contacto -->
+      <div class="contact-info-box">
+        <h3>Información de contacto</h3>
+
+        <div class="contact-card">
+          <div class="contact-card__icon">📞</div>
+          <div class="contact-card__body">
+            <strong>Teléfono / WhatsApp</strong>
+            <a href="tel:+51944000000"><br>
+              <a href="tel:+51044480000"></a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-card__icon">✉️</div>
+          <div class="contact-card__body">
+            <strong>Correo electrónico</strong>
+            <a href="mailto:socio@cinestrella.pe"></a><br>
+            <a href="mailto:ayuda@cinestrella.pe"></a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-card__icon">🕐</div>
+          <div class="contact-card__body">
+            <strong>Horario de atención</strong>
+
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-card__icon">📍</div>
+          <div class="contact-card__body">
+            <strong>Oficina central</strong>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA FINAL ===== -->
+  <section class="cta-final">
+    <div class="cta-final-inner">
+      <div>
+        <h2>¿Listo para brillar?</h2>
+        <p>Únete a miles de socios que ya disfrutan de la mejor experiencia en Cine Estrella.</p>
+      </div>
+      <div class="cta-final__btns">
+        <button class="btn-hero-primary"><a href="loginModal" data-bs-toggle="modal" data-bs-target="#loginModal">Crear
+            cuenta gratis</a></button>
+        <a href="#" class="btn-hero-ghost"
+          style="padding: 0.85rem 2rem; border-radius: 4px; border: 2px solid #0052a8; color: #0052a8; font-weight:600; font-size:1rem; display:inline-block;">Ver
+          membresías</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <!-- Footer Main Content -->
+    <div class="footer-main">
+      <div class="footer-content">
+        <!-- Sección 1: Logo y Descripción -->
+        <div class="footer-section footer-brand">
+          <div class="footer-logo">
+            <h3>🎬 Cine Estrella</h3>
+          </div>
+          <p class="footer-tagline">La experiencia del cine hecha para ti</p>
+          <p class="footer-description">Vive la magia del cine con la mejor tecnología, comodidad y
+            entretenimiento en nuestros cines.</p>
+
+          <!-- Redes Sociales -->
+          <div class="footer-socials-container">
+            <h5>Síguenos</h5>
+            <div class="footer-socials">
+              <a href="https://www.facebook.com/share/1FWNwNeDtE/" title="Facebook" class="social-icon" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                  <path
+                    d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.166 1.791.166v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z" />
+                </svg>
+              </a>
+              <a href="https://www.instagram.com/?hl=es" title="Instagram" class="social-icon" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                  <path
+                    d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.252.373.145.64.319.92.599.28.28.453.546.599.92.086.28.217.706.252 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.252 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.599-.28.086-.707.217-1.486.252-.843.039-1.096.047-3.232.047s-2.39-.008-3.233-.047c-.78-.035-1.203-.166-1.485-.252a2.478 2.478 0 0 1-.92-.599 2.48 2.48 0 0 1-.6-.92c-.086-.28-.217-.705-.252-1.485-.039-.843-.047-1.096-.047-3.232 0-2.136.008-2.388.047-3.232.035-.78.166-1.204.252-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.599.28-.086.707-.217 1.485-.252.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.596.596 0 1 0 0 1.192.596.596 0 0 0 0-1.192zm-4.971 1.538a4.374 4.374 0 1 0 0 8.748 4.374 4.374 0 0 0 0-8.748zm0 1.42a2.954 2.954 0 1 1 0 5.91 2.954 2.954 0 0 1 0-5.91z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sección 2: Compra -->
+        <div class="footer-section">
+          <h4>Compra</h4>
+          <ul class="footer-links">
+            <li><a href="#peliculas">Películas</a></li>
+            <li><a href="#">Horarios</a></li>
+            <li><a href="#">Comprar Entradas</a></li>
+            <li><a href="#">Promociones</a></li>
+          </ul>
+        </div>
+
+        <!-- Sección 3: Nuestros Cines -->
+        <div class="footer-section">
+          <h4>Nuestros Cines</h4>
+          <ul class="footer-links">
+            <li><a href="#">Encontrar Cines</a></li>
+            <li><a href="#">Mapa de Salas</a></li>
+            <li><a href="#">Servicios</a></li>
+            <li><a href="#">Estacionamiento</a></li>
+          </ul>
+        </div>
+
+        <!-- Sección 4: Socio Cine Estrella -->
+        <div class="footer-section">
+          <h4>Socio Cine Estrella</h4>
+          <ul class="footer-links">
+            <li><a href="#">Membresías</a></li>
+            <li><a href="#">Beneficios</a></li>
+            <li><a href="#">Mi Cuenta</a></li>
+            <li><a href="#">Puntos</a></li>
+          </ul>
+        </div>
+
+        <!-- Sección 5: Información -->
+        <div class="footer-section">
+          <h4>Información</h4>
+          <ul class="footer-links">
+            <li><a href="#">Sobre Nosotros</a></li>
+            <li><a href="#">Trabaja con Nosotros</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <div class="footer-bottom-left">
+          <p>&copy; 2026 Cine Estrella. Todos los derechos reservados.</p>
+          <div class="footer-links-bottom">
+            <a href="#">Términos y Condiciones</a>
+            <span class="separator">|</span>
+            <a href="#">Política de Privacidad</a>
+            <span class="separator">|</span>
+            <a href="#">Política de Cookies</a>
+          </div>
+        </div>
+        <div class="footer-bottom-right">
+          <span class="payment-label">Métodos de pago:</span>
+          <div class="payment-methods">
+            <img src="https://img.icons8.com/color/24/000000/visa.png" alt="Visa">
+            <img src="https://img.icons8.com/color/24/000000/mastercard.png" alt="Mastercard">
+            <img src="https://img.icons8.com/color/48/000000/amex.png" alt="American Express">
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+  <script>
+
+    function handleContactSubmit(btn) {
+      const name = document.getElementById('contact-name').value.trim();
+      const dni = document.getElementById('contact-dni').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const subject = document.getElementById('contact-subject').value;
+      const msg = document.getElementById('contact-msg').value.trim();
+
+      if (!name || !email || !subject || !msg) {
+        alert('Por favor completa todos los campos obligatorios.');
+        return;
+      }
+
+      if (dni && (dni.length !== 8 || isNaN(dni))) {
+        alert('El DNI debe tener exactamente 8 dígitos numéricos.');
+        return;
+      }
+
+      if (!email.includes('@') || email.length < 5) {
+        alert('Ingresa un correo electrónico válido.');
+        return;
+      }
+
+      // Simular envío
+      btn.textContent = 'Enviando...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        document.getElementById('contact-success').style.display = 'block';
+        btn.textContent = 'Mensaje enviado ✓';
+        btn.style.background = '#28a745';
+        // Reset del form
+        ['contact-name', 'contact-dni', 'contact-email', 'contact-msg'].forEach(id => {
+          document.getElementById(id).value = '';
+        });
+        document.getElementById('contact-subject').value = '';
+      }, 1200);
+    }
+
+    document.getElementById('contact-dni').addEventListener('input', function () {
+      this.value = this.value.replace(/[^0-9]/g, '').slice(0, 8);
+    });
+  </script>
+</body>
+
+</html>
